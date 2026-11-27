@@ -1,10 +1,12 @@
 import { User } from './auth/entities/user.entity.js';
+import { Member } from './members/entities/member.entity.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
+import { MembersModule } from './members/members.module.js';
 
 @Module({
   imports: [
@@ -21,11 +23,13 @@ import { AuthModule } from './auth/auth.module.js';
         username: configService.get<string>('DB_USER', 'root'),
         password: configService.get<string>('DB_PASSWORD', ''),
         database: configService.get<string>('DB_NAME', 'fittrack'),
-        entities: [User],
+        entities: [User, Member],
+        autoLoadEntities: true,
         synchronize: true,
       }),
     }),
     AuthModule,
+    MembersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
