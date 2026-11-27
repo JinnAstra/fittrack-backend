@@ -1,0 +1,46 @@
+.app-grid { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 44px 44px; }
+.glass { background: rgba(17, 24, 32, .78); backdrop-filter: blur(18px); }
+.accent-glow { box-shadow: 0 0 0 1px rgba(183,243,74,.1), 0 18px 60px rgba(183,243,74,.07); }
+.input-dark { width: 100%; border: 1px solid #29333e; border-radius: 10px; background: #0d131a; color: #f8fafc; padding: 10px 12px; outline: none; transition: border .2s, box-shadow .2s; }
+.input-dark:focus { border-color: #b7f34a; box-shadow: 0 0 0 3px rgba(183,243,74,.1); }
+.input-dark::placeholder { color: #56616d; }
+.btn-lime { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; background: #b7f34a; color: #0b0f12; font-weight: 700; padding: 10px 15px; transition: transform .2s, background .2s; }
+.btn-lime:hover { background: #c8ff6a; transform: translateY(-1px); }
+.btn-lime:disabled { cursor: wait; opacity: .7; transform: none; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #29333e; border-radius: 10px; color: #aab5c0; padding: 9px 13px; transition: border .2s, color .2s, background .2s; }
+.btn-ghost:hover { color: #fff; border-color: #4d5b68; background: #151d26; }
+.badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+
+/* Keep the role navigation usable on short screens while the account footer stays reachable. */
+aside {
+  min-height: 0;
+}
+
+aside > nav {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* The MEMBER role has one nav item; keep that single grid row compact. */
+aside > nav:has(> button:only-child) {
+  align-content: start;
+  grid-auto-rows: max-content;
+}
+
+aside > div:last-child {
+  flex: 0 0 auto;
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid rgba(41, 51, 62, .7);
+  background: rgba(10, 15, 21, .96);
+}
+
+/* The member portal table is already scoped to one person; hide its redundant identity column. */
+section:has(table):has(h3) table thead th:first-child,
+section:has(table):has(h3) table tbody td:first-child {
+  display: none;
+}

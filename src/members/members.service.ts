@@ -16,6 +16,12 @@ export class MembersService {
     return this.membersRepository.find();
   }
 
+  async findByEmail(email: string) {
+    const member = await this.membersRepository.findOne({ where: { email: email.trim().toLowerCase() } });
+    if (!member) throw new NotFoundException('Member profile not found');
+    return member;
+  }
+
   async findOne(id: number) {
     const member = await this.membersRepository.findOne({ where: { id } });
     if (!member) {

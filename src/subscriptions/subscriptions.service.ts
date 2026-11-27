@@ -16,6 +16,14 @@ export class SubscriptionsService {
     return this.subscriptionsRepository.find({ relations: { member: true, plan: true } });
   }
 
+  findForMemberEmail(email: string) {
+    return this.subscriptionsRepository.find({
+      where: { member: { email: email.trim().toLowerCase() } },
+      relations: { member: true, plan: true },
+      order: { startDate: 'DESC' },
+    });
+  }
+
   async findOne(id: number) {
     const subscription = await this.subscriptionsRepository.findOne({
       where: { id },

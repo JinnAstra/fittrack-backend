@@ -10,6 +10,7 @@ import { Role } from '../roles.enum.js';
 export interface JwtPayload {
   sub: string;
   email: string;
+  fullName?: string;
   role: Role;
 }
 
@@ -34,6 +35,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       throw new UnauthorizedException('User is inactive or no longer exists');
     }
 
-    return { sub: user.id, email: user.email, role: user.role };
+    return { sub: user.id, email: user.email, fullName: user.fullName, role: user.role };
   }
 }

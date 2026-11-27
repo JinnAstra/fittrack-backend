@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { User } from './entities/user.entity.js';
+import { Member } from '../members/entities/member.entity.js';
 import { JwtStrategy } from './strategies/jwt.strategy.js';
 import { RolesGuard } from './guards/roles.guard.js';
 
@@ -13,7 +14,7 @@ import { RolesGuard } from './guards/roles.guard.js';
   imports: [
     ConfigModule,
     PassportModule,
-    TypeOrmModule.forFeature([User]),
+    TypeOrmModule.forFeature([User, Member]),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

@@ -27,6 +27,9 @@ export class User {
   @Column({ default: true })
   isActive: boolean;
 
+  @Column({ default: false })
+  isDemo: boolean;
+
   @CreateDateColumn()
   createdAt: Date;
 

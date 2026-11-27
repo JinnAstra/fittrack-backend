@@ -21,6 +21,19 @@ export class AccessLogsService {
     return this.accessLogsRepository.find({ relations: { member: true } });
   }
 
+  findForMemberEmail(email: string) {
+    return this.accessLogsRepository.find({
+      where: { member: { email: email.trim().toLowerCase() } },
+      relations: { member: true },
+      order: { accessedAt: 'DESC' },
+    });
+  }
+
+  async checkInForMemberEmail(email: string) {
+    const member = await this.membersRepository.findOne({ where: { email: email.trim().toLowerCase() } });
+    return this.checkIn({ memberId: member?.id ?? 0 });
+  }
+
   async checkIn(dto: CheckInDto) {
     const accessedAt = new Date();
     const member = await this.membersRepository.findOne({ where: { id: dto.memberId } });
