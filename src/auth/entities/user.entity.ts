@@ -1,7 +1,14 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+import { Role } from '../roles.enum.js';
 
 @Entity('users')
-export class User {  // <--- Make sure 'export' is written right here!
+export class User {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
@@ -9,10 +16,16 @@ export class User {  // <--- Make sure 'export' is written right here!
   email: string;
 
   @Column()
-  password: string;
+  fullName: string;
 
-  @Column({ default: 'member' })
-  role: string;
+  @Column({ select: false })
+  passwordHash: string;
+
+  @Column({ type: 'enum', enum: Role, default: Role.MEMBER })
+  role: Role;
+
+  @Column({ default: true })
+  isActive: boolean;
 
   @CreateDateColumn()
   createdAt: Date;

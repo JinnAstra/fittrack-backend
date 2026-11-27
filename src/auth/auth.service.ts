@@ -4,6 +4,9 @@ import { Repository } from 'typeorm';
 import { User } from './entities/user.entity.js';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
+import { LoginDto } from './dto/login.dto.js';
+import { RegisterDto } from './dto/register.dto.js';
+import { Role } from './roles.enum.js';
 
 @Injectable()
 export class AuthService {
@@ -13,30 +16,38 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  async register(email: string, pass: string) {
+  async register(dto: RegisterDto) {
+    const email = dto.email.trim().toLowerCase();
     const existingUser = await this.userRepository.findOne({ where: { email } });
     if (existingUser) {
       throw new ConflictException('Email already exists');
     }
 
-    const hashedPassword = await bcrypt.hash(pass, 10);
+    const hashedPassword = await bcrypt.hash(dto.password, 12);
     const user = this.userRepository.create({
       email,
-      password: hashedPassword,
+      fullName: dto.fullName.trim(),
+      passwordHash: hashedPassword,
+      role: Role.MEMBER,
+      isActive: true,
     });
 
     await this.userRepository.save(user);
     return { message: 'User registered successfully', email: user.email };
   }
 
-  async login(email: string, pass: string) {
-    const user = await this.userRepository.findOne({ where: { email } });
+  async login(dto: LoginDto) {
+    const user = await this.userRepository
+      .createQueryBuilder('user')
+      .addSelect('user.passwordHash')
+      .where('user.email = :email', { email: dto.email.trim().toLowerCase() })
+      .getOne();
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    const isMatch = await bcrypt.compare(pass, user.password);
-    if (!isMatch) {
+    const isMatch = await bcrypt.compare(dto.password, user.passwordHash);
+    if (!isMatch || !user.isActive) {
       throw new UnauthorizedException('Invalid credentials');
     }
 
