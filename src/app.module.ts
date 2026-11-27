@@ -7,6 +7,9 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { MembersModule } from './members/members.module.js';
+import { PlansModule } from './plans/plans.module.js';
+import { SubscriptionsModule } from './subscriptions/subscriptions.module.js';
+import { AccessLogsModule } from './access-logs/access-logs.module.js';
 
 @Module({
   imports: [
@@ -30,6 +33,9 @@ import { MembersModule } from './members/members.module.js';
     }),
     AuthModule,
     MembersModule,
+    PlansModule,
+    SubscriptionsModule,
+    AccessLogsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
